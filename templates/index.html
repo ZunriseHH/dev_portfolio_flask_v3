@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section id="home" class="hero reveal">
+  <div class="hero-left"><img class="avatar" src="{{ url_for('static', filename='images/profile.png') }}" alt="Foto de {{ profile.name }}"></div>
+  <div class="hero-right">
+    <h1><span class="hi">Hola, soy</span> {{ profile.name }}</h1>
+    <h2>{{ profile.title }}</h2>
+    <p class="summary">{{ profile.summary }}</p>
+    <div class="contacts">
+      <a href="mailto:{{ profile.email }}">{{ profile.email }}</a><span>•</span>
+      <a href="tel:{{ profile.phone | replace(' ', '') }}">{{ profile.phone }}</a><span>•</span>
+      {% for k, v in profile.links.items() %}<a target="_blank" href="{{ v }}">{{ k }}</a>{% if not loop.last %}<span>•</span>{% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="stack" class="stack reveal">
+  <h3>Tech Stack</h3>
+  <div class="tech-grid">
+    {% for t in tech %}{% include "components/tech_badge.html" %}{% endfor %}
+  </div>
+  <p class="note">* Pasa el cursor sobre cada tarjeta para ver experiencia y habilidades.</p>
+</section>
+
+<section id="exp" class="experience reveal">
+  <h3>Experiencia</h3>
+  <ol class="timeline">{% for item in experience %}{% include "components/timeline_item.html" %}{% endfor %}</ol>
+</section>
+
+<section id="edu" class="education reveal two-col">
+  <div>
+    <h3>Formación</h3>
+    <ul class="list">{% for e in education %}<li><strong>{{ e.school }}</strong> — {{ e.program }} <span class="muted">({{ e.years }})</span></li>{% endfor %}</ul>
+  </div>
+  <div>
+    <h3>Certificaciones</h3>
+    <div class="cert-grid">{% for c in certs %}<a class="cert-card" target="_blank" href="{{ c.url }}"><div class="cert-ribbon">Verified</div><div class="cert-title">{{ c.name }}</div><div class="cert-by">{{ c.by }}</div></a>{% endfor %}</div>
+  </div>
+</section>
+
+<footer id="contacto" class="footer"><p>© {{ profile.name }} — {{ profile.location }}</p></footer>
+{% endblock %}
